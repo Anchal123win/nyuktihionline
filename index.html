@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Niyuktihi - Mobile E-Commerce</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* MOBILE-FIRST STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {>
+            background: #f8f9fa;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: white;
+            padding: 15px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #4A6BFF;
+        }
+        
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .header-icons i {
+            font-size: 20px;
+            color: #555;
+        }
+        
+        .cart-count {
+            background: #ff4757;
+            color: white;
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: 5px;
+            right: -5px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-top: 70px;
+            padding: 15px;
+        }
+        
+        /* Search Bar */
+        .search-bar {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            padding-bottom: 10px;
+        }
+        
+        .category {
+            min-width: 100px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .category i {
+            font-size: 24px;
+            color: #4A6BFF;
+            margin-bottom: 8px;
+        }
+        
+        /* Products */
+        .section-title {
+            font-size: 20px;
+            margin: 20px 0 15px 0;
+            color: #333;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 12px;
+        }
+        
+        .product-title {
+            font-size: 14px;
+            margin-bottom: 5px;
+            height: 40px;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            color: #4A6BFF;
+            font-weight: bold;
+            font-size: 16px;
+            margin: 8px 0;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            background: #4A6BFF;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-item {
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .nav-item.active {
+            color: #4A6BFF;
+        }
+        
+        .nav-item i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 15px;
+            padding: 25px;
+        }
+        
+        .close {
+            float: right;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Cart */
+        .cart-item {
+            display: flex;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+        
+        /* Seller Registration */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(to right, #4A6BFF, #8B5CFF);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        
+        /* Hide all sections except home */
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        
+/* HERO SECTION */
+.hero-section {
+    background: linear-gradient(135deg, #4A6BFF 0%, #8B5CFF 100%);
+    color: white;
+    padding: 40px 20px;
+    border-radius: 15px;
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.hero-content h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+
+.hero-btn {
+    padding: 12px 25px;
+    background: white;
+    color: #4A6BFF;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+.hero-btn.outline {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+/* STATS SECTION */
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.stat-card i {
+    font-size: 24px;
+    color: #4A6BFF;
+    margin-bottom: 10px;
+}
+
+.stat-card h3 {
+    font-size: 22px;
+    color: #333;
+    margin: 5px 0;
+}
+
+.stat-card p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* SECTION TITLE */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 20px 10px 20px;
+}
+
+.section-title h2 {
+    font-size: 20px;
+    color: #333;
+}
+
+.view-all {
+    color: #4A6BFF;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* CATEGORIES SCROLL */
+.categories-scroll {
+    display: flex;
+    gap: 15px;
+    padding: 10px 20px;
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+.category-card {
+    min-width: 80px;
+    text-align: center;
+}
+
+.category-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px;
+    font-size: 24px;
+    color: white;
+}
+
+.category-icon.electronics { background: #4A6BFF; }
+.category-icon.fashion { background: #FF6B8B; }
+.category-icon.home { background: #2EE6B7; }
+.category-icon.beauty { background: #FFA726; }
+.category-icon.books { background: #8B5CFF; }
+.category-icon.sports { background: #EF4444; }
+
+.category-card span {
+    font-size: 12px;
+    color: #666;
+}
+
+/* PRODUCTS GRID */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 20px 20px 20px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.product-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 12px;
+}
+
+.product-title {
+    font-size: 14px;
+    margin-bottom: 5px;
+    height: 40px;
+    overflow: hidden;
+}
+
+.product-price {
+    color: #4A6BFF;
+    font-weight: bold;
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    background: #4A6BFF;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* FLASH SALE */
+.flash-sale {
+    background: linear-gradient(135deg, #FF4757 0%, #FF6B8B 100%);
+    margin: 20px;
+    border-radius: 15px;
+    padding: 20px;
+    color: white;
+}
+
+.sale-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.timer {
+    display: flex;
+    gap: 8px;
+}
+
+.time-box {
+    background: rgba(255,255,255,0.2);
+    padding: 8px;
+    border-radius: 5px;
+    text-align: center;
+    min-width: 40px;
+}
+
+.time-box span {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.time-box small {
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+.products-scroll {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+/* SELLERS GRID */
+.sellers-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 0 20px 20px 20px;
+}
+
+.seller-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.seller-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #4A6BFF;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 20px;
+    margin-right: 15px;
+}
+
+.seller-info h4 {
+    margin-bottom: 5px;
+}
+
+.seller-info span {
+    color: #666;
+    font-size: 12px;
+}
+
+.seller-rating {
+    color: #FFA726;
+    font-size: 14px;
+}
+
+/* DEALS SECTION */
+.deals-section {
+    background: linear-gradient(135deg, #2EE6B7 0%, #26C6DA 100%);
+    margin: 20px;
+    border-radius: 15px;
+    padding: 25px;
+    color: white;
+}
+
+.deal-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.deal-badge {
+    background: #FF4757;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.deal-info h3 {
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+.deal-btn {
+    background: white;
+    color: #2EE6B7;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.deal-image img {
+    width: 120px;
+    border-radius: 10px;
+}
+
+/* BLOG SECTION */
+.blog-section {
+    padding: 0 20px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.blog-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.blog-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.blog-content {
+    padding: 15px;
+}
+
+.blog-content h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.blog-content p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.blog-content a {
+    color: #4A6BFF;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* TESTIMONIALS */
+.testimonials {
+    background: #f8f9fa;
+    padding: 30px 20px;
+    margin-top: 20px;
+}
+
+.testimonial-slider {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 20px 0;
+}
+
+.testimonial-card {
+    min-width: 280px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.testimonial-content i {
+    color: #4A6BFF;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.testimonial-content p {
+    font-style: italic;
+    color: #555;
+    line-height: 1.5;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.testimonial-author img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.testimonial-author h4 {
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.testimonial-author span {
+    font-size: 12px;
+    color: #666;
+}
+
+/* FAQ SECTION */
+.faq-section {
+    padding: 20px;
+}
+
+.faq-item {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.faq-question {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.faq-answer {
+    padding: 0 15px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.faq-answer.active {
+    padding: 0 15px 15px 15px;
+    max-height: 200px;
+}
+
+/* NEWSLETTER */
+.newsletter-section {
+    background: linear-gradient(135deg, #8B5CFF 0%, #4A6BFF 100%);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 15px;
+    margin: 20px;
+}
+
+.newsletter-section h2 {
+    margin-bottom: 10px;
+}
+
+.newsletter-section p {
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 10px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+}
+
+.newsletter-form button {
+    background: #2EE6B7;
+    color: #333;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">Niyuktihi</div>
+        <div class="header-icons">
+            <div style="position:relative">
+                <i class="fas fa-shopping-cart" onclick="showSection('cart')"></i>
+                <span class="cart-count">0</span>
+            </div>
+            <i class="fas fa-user" onclick="showLogin()"></i>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- HOME SECTION -->
+        <div id="home" class="section active">
+            <!-- Search -->
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Search products...">
+            </div>
+            
+            <!-- Categories -->
+            <div class="categories">
+                <div class="category" onclick="filterCategory('electronics')">
+                    <i class="fas fa-mobile-alt"></i>
+                    <div>Electronics</div>
+                </div>
+                <div class="category" onclick="filterCategory('fashion')">
+                    <i class="fas fa-tshirt"></i>
+                    <div>Fashion</div>
+                </div>
+                <div class="category" onclick="filterCategory('home')">
+                    <i class="fas fa-home"></i>
+                    <div>Home</div>
+                </div>
+                <div class="category" onclick="showSection('seller')">
+                    <i class="fas fa-store"></i>
+                    <div>Sell</div>
+                </div>
+            </div>
+            
+            <!-- Trending Products -->
+            <h3 class="section-title">Trending Products</h3>
+            <div class="products">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400" class="product-img" alt="iPhone">
+                    <div class="product-info">
+                        <div class="product-title">iPhone 14 Pro Max</div>
+                        <div style="font-size:12px;color:#666;">GadgetHub Store</div>
+                        <div class="product-price">₹1,29,999</div>
+                        <button class="add-to-cart" onclick="addToCart(1)">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400" class="product-img" alt="Shoes">
+                    <div class="product-info">
+                        <div class="product-title">Running Shoes</div>
+                        <div style="font-size:12px;color:#666;">Urban Fashion</div>
+                        <div class="product-price">₹4,599</div>
+                        <button class="add-to-cart" onclick="addToCart(2)">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=400" class="product-img" alt="Watch">
+                    <div class="product-info">
+                        <div class="product-title">Smart Watch</div>
+                        <div style="font-size:12px;color:#666;">Tech Paradise</div>
+                        <div class="product-price">₹24,999</div>
+                        <button class="add-to-cart" onclick="addToCart(3)">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400" class="product-img" alt="Jeans">
+                    <div class="product-info">
+                        <div class="product-title">Designer Jeans</div>
+                        <div style="font-size:12px;color:#666;">Urban Fashion</div>
+                        <div class="product-price">₹2,199</div>
+                        <button class="add-to-cart" onclick="addToCart(4)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Featured Sellers -->
+            <h3 class="section-title">Top Sellers</h3>
+            <div style="background:white; padding:15px; border-radius:10px; margin-bottom:80px;">
+                <div style="display:flex; align-items:center; padding:10px 0; border-bottom:1px solid #eee;">
+                    <div style="width:50px; height:50px; border-radius:50%; background:#4A6BFF; color:white; display:flex; align-items:center; justify-content:center; font-weight:bold; margin-right:15px;">G</div>
+                    <div>
+                        <div style="font-weight:bold;">GadgetHub India</div>
+                        <div style="font-size:12px; color:#666;">Electronics • 4.9 ⭐</div>
+                    </div>
+                    <button style="margin-left:auto; padding:8px 15px; background:#f1f8ff; border:1px solid #4A6BFF; color:#4A6BFF; border-radius:5px; font-size:12px;" onclick="showSection('seller')">View Store</button>
+                </div>
+                
+                <div style="display:flex; align-items:center; padding:10px 0;">
+                    <div style="width:50px; height:50px; border-radius:50%; background:#2EE6B7; color:#333; display:flex; align-items:center; justify-content:center; font-weight:bold; margin-right:15px;">U</div>
+                    <div>
+                        <div style="font-weight:bold;">Urban Fashion Co.</div>
+                        <div style="font-size:12px; color:#666;">Fashion • 4.7 ⭐</div>
+                    </div>
+                    <button style="margin-left:auto; padding:8px 15px; background:#f1f8ff; border:1px solid #4A6BFF; color:#4A6BFF; border-radius:5px; font-size:12px;" onclick="showSection('seller')">View Store</button>
+                </div>
+            </div>
+        </div><!-- ===== HERO SECTION ===== -->
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>Welcome to Niyuktihi</h1>
+        <p>India's Fastest Growing Marketplace</p>
+        <button class="hero-btn" onclick="showSection('products')">Start Shopping</button>
+        <button class="hero-btn outline" onclick="showSection('seller-register')">Start Selling</button>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800" alt="Marketplace">
+    </div>
+</div>
+
+<!-- ===== STATS SECTION ===== -->
+<div class="stats-section">
+    <div class="stat-card">
+        <i class="fas fa-users"></i>
+        <h3>50,000+</h3>
+        <p>Active Buyers</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-store"></i>
+        <h3>5,000+</h3>
+        <p>Verified Sellers</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-box"></i>
+        <h3>1,00,000+</h3>
+        <p>Products</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-rupee-sign"></i>
+        <h3>₹10Cr+</h3>
+        <p>Monthly Sales</p>
+    </div>
+</div>
+
+<!-- ===== CATEGORIES SECTION ===== -->
+<div class="section-title">
+    <h2>Shop by Category</h2>
+    <a href="#" class="view-all">View All</a>
+</div>
+<div class="categories-scroll">
+    <div class="category-card" onclick="filterCategory('electronics')">
+        <div class="category-icon electronics">
+            <i class="fas fa-mobile-alt"></i>
+        </div>
+        <span>Electronics</span>
+    </div>
+    <div class="category-card" onclick="filterCategory('fashion')">
+        <div class="category-icon fashion">
+            <i class="fas fa-tshirt"></i>
+        </div>
+        <span>Fashion</span>
+    </div>
+    <div class="category-card" onclick="filterCategory('home')">
+        <div class="category-icon home">
+            <i class="fas fa-home"></i>
+        </div>
+        <span>Home</span>
+    </div>
+    <div class="category-card" onclick="filterCategory('beauty')">
+        <div class="category-icon beauty">
+            <i class="fas fa-spa"></i>
+        </div>
+        <span>Beauty</span>
+    </div>
+    <div class="category-card" onclick="filterCategory('books')">
+        <div class="category-icon books">
+            <i class="fas fa-book"></i>
+        </div>
+        <span>Books</span>
+    </div>
+    <div class="category-card" onclick="filterCategory('sports')">
+        <div class="category-icon sports">
+            <i class="fas fa-futbol"></i>
+        </div>
+        <span>Sports</span>
+    </div>
+</div>
+
+<!-- ===== TRENDING PRODUCTS ===== -->
+<div class="section-title">
+    <h2>Trending Products</h2>
+    <a href="#" class="view-all" onclick="showSection('products')">View All</a>
+</div>
+<div class="products-grid" id="trendingProducts">
+    <!-- Products loaded via JavaScript -->
+</div>
+
+<!-- ===== FLASH SALE SECTION ===== -->
+<div class="flash-sale">
+    <div class="sale-header">
+        <h2><i class="fas fa-bolt"></i> FLASH SALE</h2>
+        <div class="timer">
+            <div class="time-box"><span id="hours">12</span><small>H</small></div>
+            <div class="time-box"><span id="minutes">45</span><small>M</small></div>
+            <div class="time-box"><span id="seconds">30</span><small>S</small></div>
+        </div>
+    </div>
+    <div class="products-scroll" id="flashSaleProducts">
+        <!-- Flash sale products -->
+    </div>
+</div>
+
+<!-- ===== TOP SELLERS ===== -->
+<div class="section-title">
+    <h2>Top Sellers</h2>
+    <a href="#" class="view-all">View All</a>
+</div>
+<div class="sellers-grid" id="topSellers">
+    <!-- Sellers loaded via JavaScript -->
+</div>
+
+<!-- ===== NEW ARRIVALS ===== -->
+<div class="section-title">
+    <h2>New Arrivals</h2>
+    <a href="#" class="view-all">View All</a>
+</div>
+<div class="products-grid" id="newArrivals">
+    <!-- New arrivals loaded via JavaScript -->
+</div>
+
+<!-- ===== DEALS OF THE DAY ===== -->
+<div class="deals-section">
+    <h2>Deals of the Day</h2>
+    <div class="deal-card">
+        <div class="deal-info">
+            <span class="deal-badge">60% OFF</span>
+            <h3>Summer Collection</h3>
+            <p>Limited time offer on all summer fashion</p>
+            <button class="deal-btn">Shop Now</button>
+        </div>
+        <div class="deal-image">
+            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&auto=format&fit=crop&w=800" alt="Deal">
+        </div>
+    </div>
+</div>
+
+<!-- ===== BLOG SECTION ===== -->
+<div class="section-title">
+    <h2>Latest News</h2>
+    <a href="#" class="view-all">View All</a>
+</div>
+<div class="blog-section">
+    <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800" alt="Blog">
+        <div class="blog-content">
+            <h3>How to Start Selling Online</h3>
+            <p>Complete guide for new sellers to start their online business</p>
+            <a href="#">Read More →</a>
+        </div>
+    </div>
+    <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w-800" alt="Blog">
+        <div class="blog-content">
+            <h3>Top 10 Products 2024</h3>
+            <p>Most selling products in electronics and fashion categories</p>
+            <a href="#">Read More →</a>
+        </div>
+    </div>
+</div>
+
+<!-- ===== TESTIMONIALS ===== -->
+<div class="testimonials">
+    <h2>What Our Sellers Say</h2>
+    <div class="testimonial-slider">
+        <div class="testimonial-card">
+            <div class="testimonial-content">
+                <i class="fas fa-quote-left"></i>
+                <p>Started with Niyuktihi 6 months ago. Now earning ₹2 lakhs per month. Best platform for sellers!</p>
+            </div>
+            <div class="testimonial-author">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+                <div>
+                    <h4>Rajesh Mehta</h4>
+                    <span>Electronics Seller</span>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="testimonial-content">
+                <i class="fas fa-quote-left"></i>
+                <p>Payment settlement is very fast. Customer support is excellent. Highly recommended!</p>
+            </div>
+            <div class="testimonial-author">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User">
+                <div>
+                    <h4>Priya Sharma</h4>
+                    <span>Fashion Seller</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== FAQ SECTION ===== -->
+<div class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(1)">
+            <span>How do I become a seller?</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer" id="faq1">
+            <p>Click on "Become a Seller" button, fill the registration form, upload required documents, and get verified within 24 hours.</p>
+        </div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(2)">
+            <span>What is the commission rate?</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer" id="faq2">
+            <p>We charge only 5-10% commission depending on product category. No hidden charges.</p>
+        </div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(3)">
+            <span>How often are payments settled?</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer" id="faq3">
+            <p>Payments are settled every 7 days directly to your bank account.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ===== NEWSLETTER ===== -->
+<div class="newsletter-section">
+    <h2>Stay Updated</h2>
+    <p>Subscribe to get latest offers and seller tips</p>
+    <div class="newsletter-form">
+        <input type="email" placeholder="Enter your email">
+        <button onclick="subscribeNewsletter()">Subscribe</button>
+    </div>
+</div>
+        
+        <!-- SELLER REGISTRATION -->
+        <div id="seller" class="section">
+            <h3 style="margin:20px 0;">Become a Seller</h3>
+            
+            <div class="form-group">
+                <input type="text" placeholder="Your Name" id="sellerName">
+            </div>
+            
+            <div class="form-group">
+                <input type="email" placeholder="Email Address" id="sellerEmail">
+            </div>
+            
+            <div class="form-group">
+                <input type="tel" placeholder="Phone Number" id="sellerPhone">
+            </div>
+            
+            <div class="form-group">
+                <input type="text" placeholder="Business Name" id="businessName">
+            </div>
+            
+            <div class="form-group">
+                <select id="businessCategory">
+                    <option value="">Select Business Type</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="fashion">Fashion & Clothing</option>
+                    <option value="home">Home & Kitchen</option>
+                </select>
+            </div>
+            
+            <button class="submit-btn" onclick="registerSeller()">Register as Seller</button>
+            
+            <div style="margin-top:30px; padding:20px; background:#f8f9fa; border-radius:10px;">
+                <h4 style="margin-bottom:10px;">Why Sell With Us?</h4>
+                <div style="display:flex; align-items:center; margin:10px 0;">
+                    <i class="fas fa-users" style="color:#4A6BFF; margin-right:10px;"></i>
+                    <span>Access to 50,000+ buyers</span>
+                </div>
+                <div style="display:flex; align-items:center; margin:10px 0;">
+                    <i class="fas fa-rupee-sign" style="color:#2EE6B7; margin-right:10px;"></i>
+                    <span>Lowest commission - 5% only</span>
+                </div>
+                <div style="display:flex; align-items:center; margin:10px 0;">
+                    <i class="fas fa-shield-alt" style="color:#8B5CFF; margin-right:10px;"></i>
+                    <span>Secure payments every week</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CART -->
+        <div id="cart" class="section">
+            <h3 style="margin:20px 0;">Your Cart</h3>
+            
+            <div id="cartItems" style="min-height:300px;">
+                <!-- Cart items will appear here -->
+            </div>
+            
+            <div style="background:white; padding:20px; border-radius:10px; margin-top:20px;">
+                <div style="display:flex; justify-content:space-between; margin:10px 0;">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin:10px 0;">
+                    <span>Shipping:</span>
+                    <span id="shipping">₹0</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin:10px 0; font-weight:bold; font-size:18px;">
+                    <span>Total:</span>
+                    <span id="total">₹0</span>
+                </div>
+                
+                <button class="submit-btn" onclick="checkout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="showSection('home')">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="showSection('seller')">
+            <i class="fas fa-store"></i>
+            <span>Sell</span>
+        </div>
+        <div class="nav-item" onclick="showSection('cart')">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+        </div>
+        <div class="nav-item" onclick="showLogin()">
+            <i class="fas fa-user"></i>
+            <span>Account</span>
+        </div>
+    </div>
+    
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 style="margin-bottom:20px;">Login / Register</h3>
+            
+            <div class="form-group">
+                <input type="email" placeholder="Email" id="loginEmail">
+            </div>
+            
+            <div class="form-group">
+                <input type="password" placeholder="Password" id="loginPassword">
+            </div>
+            
+            <button class="submit-btn" onclick="login()">Login</button>
+            
+            <div style="text-align:center; margin-top:15px;">
+                <span style="color:#666;">Don't have account? </span>
+                <span style="color:#4A6BFF; font-weight:bold;" onclick="showRegister()">Register</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple JavaScript for mobile e-commerce
+        let cart = [];
+        
+        // Show/Hide Sections
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update bottom nav
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Update cart if needed
+            if (sectionId === 'cart') {
+                updateCart();
+            }
+        }
+        
+        // Add to Cart
+        function addToCart(productId) {
+            const products = {
+                1: { name: "iPhone 14 Pro Max", price: 129999, image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400" },
+                2: { name: "Running Shoes", price: 4599, image: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400" },
+                3: { name: "Smart Watch", price: 24999, image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=400" },
+                4: { name: "Designer Jeans", price: 2199, image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400" }
+            };
+            
+            const product = products[productId];
+            
+            // Check if already in cart
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+            
+            // Update cart count
+            updateCartCount();
+            
+            // Show notification
+            alert(`Added to cart: ${product.name}`);
+        }
+        
+        // Update Cart Display
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div style="text-align:center; padding:50px 0;">
+                        <i class="fas fa-shopping-cart" style="font-size:50px; color:#ddd; margin-bottom:20px;"></i>
+                        <div style="color:#666;">Your cart is empty</div>
+                    </div>
+                `;
+            } else {
+                let html = '';
+                let subtotal = 0;
+                
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    subtotal += itemTotal;
+                    
+                    html += `
+                        <div class="cart-item">
+                            <img src="${item.image}" class="cart-item-img">
+                            <div style="flex:1;">
+                                <div style="font-weight:bold; margin-bottom:5px;">${item.name}</div>
+                                <div style="color:#4A6BFF; font-weight:bold; margin-bottom:10px;">₹${item.price.toLocaleString()}</div>
+                                <div style="display:flex; align-items:center;">
+                                    <button style="width:30px; height:30px; border:1px solid #ddd; background:white;" onclick="updateQuantity(${item.id}, -1)">-</button>
+                                    <span style="padding:0 15px;">${item.quantity}</span>
+                                    <button style="width:30px; height:30px; border:1px solid #ddd; background:white;" onclick="updateQuantity(${item.id}, 1)">+</button>
+                                    <button style="margin-left:auto; color:#ff4757; background:none; border:none;" onclick="removeFromCart(${item.id})">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                cartItems.innerHTML = html;
+                
+                // Update totals
+                const shipping = subtotal > 1000 ? 0 : 49;
+                const total = subtotal + shipping;
+                
+                document.getElementById('subtotal').textContent = `₹${subtotal.toLocaleString()}`;
+                document.getElementById('shipping').textContent = shipping === 0 ? 'FREE' : `₹${shipping}`;
+                document.getElementById('total').textContent = `₹${total.toLocaleString()}`;
+            }
+        }
+        
+        // Update quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity < 1) {
+                    cart = cart.filter(item => item.id !== productId);
+                }
+                updateCartCount();
+                updateCart();
+            }
+        }
+        
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartCount();
+            updateCart();
+        }
+        
+        // Update cart count badge
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = totalItems;
+        }
+        
+        // Filter by category
+        function filterCategory(category) {
+            alert(`Showing ${category} products`);
+        }
+        
+        // Register seller
+        function registerSeller() {
+            alert('Seller registration submitted! We will contact you soon.');
+            showSection('home');
+        }
+        
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            alert('Order placed successfully! Thank you for shopping.');
+            cart = [];
+            updateCartCount();
+            updateCart();
+            showSection('home');
+        }
+        
+        // Modal functions
+        function showLogin() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+        
+        function login() {
+            alert('Login successful!');
+            closeModal();
+        }
+        
+        // Initialize cart
+        updateCartCount();
+    </script><script>
+// PRODUCT DATA
+const products = [
+    { id: 1, name: "iPhone 14 Pro Max", price: 129999, category: "electronics", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400", rating: 5 },
+    { id: 2, name: "Running Shoes", price: 4599, category: "fashion", image: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400", rating: 4 },
+    { id: 3, name: "Smart Watch", price: 24999, category: "electronics", image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=400", rating: 5 },
+    { id: 4, name: "Designer Jeans", price: 2199, category: "fashion", image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400", rating: 4 },
+    { id: 5, name: "Wireless Headphones", price: 3499, category: "electronics", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400", rating: 5 },
+    { id: 6, name: "Formal Shirt", price: 1299, category: "fashion", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400", rating: 4 },
+    { id: 7, name: "Laptop", price: 75999, category: "electronics", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=400", rating: 5 },
+    { id: 8, name: "Handbag", price: 2899, category: "fashion", image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400", rating: 4 }
+];
+
+// SELLER DATA
+const sellers = [
+    { id: 1, name: "GadgetHub India", category: "Electronics", rating: 4.9, products: 850 },
+    { id: 2, name: "Urban Fashion Co.", category: "Fashion", rating: 4.7, products: 420 },
+    { id: 3, name: "Tech Paradise", category: "Electronics", rating: 4.8, products: 620 },
+    { id: 4, name: "Home Decor Store", category: "Home", rating: 4.6, products: 320 }
+];
+
+// Initialize when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    loadTrendingProducts();
+    loadFlashSaleProducts();
+    loadTopSellers();
+    loadNewArrivals();
+    startFlashSaleTimer();
+});
+
+// Load Trending Products
+function loadTrendingProducts() {
+    const container = document.getElementById('trendingProducts');
+    container.innerHTML = products.slice(0, 4).map(product => `
+        <div class="product-card">
+            <img src="${product.image}" class="product-image" alt="${product.name}">
+            <div class="product-info">
+                <div class="product-title">${product.name}</div>
+                <div style="font-size:12px;color:#666;">${product.category}</div>
+                <div class="product-price">₹${product.price.toLocaleString()}</div>
+                <button class="add-to-cart-btn" onclick="addToCart(${product.id})">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Load Flash Sale Products
+function loadFlashSaleProducts() {
+    const container = document.getElementById('flashSaleProducts');
+    container.innerHTML = products.slice(0, 3).map(product => `
+        <div style="min-width:180px; background:white; border-radius:10px; padding:15px; color:#333;">
+            <img src="${product.image}" style="width:100%; height:120px; object-fit:cover; border-radius:8px;">
+            <div style="margin-top:10px;">
+                <div style="font-size:14px; font-weight:bold;">${product.name}</div>
+                <div style="display:flex; align-items:center; margin:8px 0;">
+                    <div style="color:#FF4757; font-weight:bold; font-size:18px;">₹${(product.price * 0.7).toLocaleString()}</div>
+                    <div style="color:#999; font-size:12px; text-decoration:line-through; margin-left:8px;">₹${product.price.toLocaleString()}</div>
+                </div>
+                <button style="width:100%; background:#FF4757; color:white; border:none; padding:8px; border-radius:5px; font-weight:bold;">Buy Now</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Load Top Sellers
+function loadTopSellers() {
+    const container = document.getElementById('topSellers');
+    container.innerHTML = sellers.map(seller => `
+        <div class="seller-card">
+            <div class="seller-avatar">${seller.name.charAt(0)}</div>
+            <div class="seller-info" style="flex:1;">
+                <h4>${seller.name}</h4>
+                <span>${seller.category} • ${seller.products} products</span>
+                <div class="seller-rating">
+                    ${'★'.repeat(Math.floor(seller.rating))}${'☆'.repeat(5-Math.floor(seller.rating))} ${seller.rating}
+                </div>
+            </div>
+            <button style="background:#f1f8ff; color:#4A6BFF; border:none; padding:8px 15px; border-radius:5px; font-size:12px;">Visit</button>
+        </div>
+    `).join('');
+}
+
+// Load New Arrivals
+function loadNewArrivals() {
+    const container = document.getElementById('newArrivals');
+    container.innerHTML = products.slice(4, 8).map(product => `
+        <div class="product-card">
+            <img src="${product.image}" class="product-image" alt="${product.name}">
+            <div class="product-info">
+                <div class="product-title">${product.name}</div>
+                <div style="font-size:12px;color:#666;">NEW ARRIVAL</div>
+                <div class="product-price">₹${product.price.toLocaleString()}</div>
+                <button class="add-to-cart-btn" onclick="addToCart(${product.id})">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Flash Sale Timer
+function startFlashSaleTimer() {
+    let hours = 12;
+    let minutes = 45;
+    let seconds = 30;
+    
+    setInterval(() => {
+        seconds--;
+        if (seconds < 0) {
+            seconds = 59;
+            minutes--;
+            if (minutes < 0) {
+                minutes = 59;
+                hours--;
+                if (hours < 0) {
+                    hours = 12;
+                    minutes = 45;
+                    seconds = 30;
+                }
+            }
+        }
+        
+        document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+        document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+        document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+    }, 1000);
+}
+
+// Toggle FAQ
+function toggleFAQ(id) {
+    const answer = document.getElementById('faq' + id);
+    answer.classList.toggle('active');
+}
+
+// Subscribe Newsletter
+function subscribeNewsletter() {
+    const email = document.querySelector('.newsletter-form input').value;
+    if (email) {
+        alert('Thank you for subscribing!');
+        document.querySelector('.newsletter-form input').value = '';
+    } else {
+        alert('Please enter your email');
+    }
+}
+
+// Filter Category
+function filterCategory(category) {
+    alert(`Showing ${category} products`);
+}
+
+// Add to Cart (you can connect this to your existing cart function)
+function addToCart(productId) {
+    alert(`Product ${productId} added to cart!`);
+    // Connect this to your existing cart system
+}
+
+// Show Section
+function showSection(sectionId) {
+    // Implement your section switching logic
+    console.log(`Show section: ${sectionId}`);
+}
+</script>
+</body>
+</html>
